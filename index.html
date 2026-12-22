@@ -1,0 +1,474 @@
+!DOCTYPE html
+html lang=es
+head
+  meta charset=UTF-8 
+  meta name=viewport content=width=device-width, initial-scale=1.0 
+  titleIgnacio Sánchez García — Marca Personaltitle
+  link rel=preconnect href=httpsfonts.googleapis.com 
+  link rel=preconnect href=httpsfonts.gstatic.com crossorigin 
+  link href=httpsfonts.googleapis.comcss2family=Interwght@400;500;600;700&family=JetBrains+Monowght@400;600&display=swap rel=stylesheet 
+  style
+    root {
+      --bg #FAF7F2;
+      --surface #F3EEE5;
+      --ink #18181B;
+      --muted #52525B;
+      --accent #C2410C;
+      --sage #15803D;
+      --border #E4E0D8;
+      --radius 14px;
+    }
+
+     { box-sizing border-box; margin 0; padding 0; }
+    html { scroll-behavior smooth; }
+    body {
+      font-family 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color var(--bg);
+      color var(--ink);
+      line-height 1.65;
+    }
+
+     NAV 
+    header {
+      position sticky;
+      top 0;
+      z-index 50;
+      background rgba(250, 247, 242, 0.92);
+      backdrop-filter blur(8px);
+      border-bottom 1px solid var(--border);
+    }
+    .nav {
+      max-width 1080px;
+      margin 0 auto;
+      padding 1rem 1.5rem;
+      display flex;
+      justify-content space-between;
+      align-items center;
+      gap 1rem;
+    }
+    .brand {
+      font-family 'JetBrains Mono', Consolas, monospace;
+      font-weight 600;
+      font-size 0.9rem;
+      color var(--ink);
+      text-decoration none;
+    }
+    .brand span { color var(--accent); }
+    .nav-links {
+      display flex;
+      gap 1.25rem;
+      flex-wrap wrap;
+    }
+    .nav-links a {
+      text-decoration none;
+      color var(--muted);
+      font-size 0.9rem;
+      font-weight 500;
+      transition color 0.2s;
+    }
+    .nav-links ahover { color var(--accent); }
+
+     LAYOUT 
+    .container {
+      max-width 1080px;
+      margin 0 auto;
+      padding 0 1.5rem;
+    }
+    section {
+      padding 4.5rem 0;
+      border-bottom 1px solid var(--border);
+    }
+    .eyebrow {
+      font-family 'JetBrains Mono', Consolas, monospace;
+      font-size 0.78rem;
+      font-weight 600;
+      text-transform uppercase;
+      letter-spacing 0.08em;
+      color var(--accent);
+      margin-bottom 0.75rem;
+      display block;
+    }
+    h1, h2, h3 {
+      font-family Georgia, serif;
+      color var(--ink);
+      line-height 1.18;
+    }
+    h1 { font-size clamp(2.4rem, 5vw, 3.8rem); margin-bottom 1.1rem; }
+    h2 { font-size clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom 1.25rem; }
+    h3 { font-size 1.25rem; margin-bottom 0.5rem; }
+    .lead {
+      font-size 1.18rem;
+      color var(--muted);
+      max-width 680px;
+    }
+
+     HERO 
+    .hero { padding 5.5rem 0 4.5rem; }
+    .accent-bar {
+      width 56px;
+      height 4px;
+      background var(--accent);
+      margin-bottom 1.25rem;
+    }
+    .cta-row {
+      margin-top 2rem;
+      display flex;
+      gap 1rem;
+      flex-wrap wrap;
+    }
+    .btn {
+      display inline-flex;
+      align-items center;
+      gap 0.5rem;
+      padding 0.8rem 1.4rem;
+      border-radius 10px;
+      font-weight 600;
+      font-size 0.95rem;
+      text-decoration none;
+      transition transform 0.15s, background 0.2s;
+    }
+    .btnhover { transform translateY(-2px); }
+    .btn-primary { background var(--ink); color #fff; }
+    .btn-primaryhover { background var(--accent); }
+    .btn-secondary {
+      background var(--surface);
+      color var(--ink);
+      border 1px solid var(--border);
+    }
+
+     GRID & CARDS 
+    .grid-2 {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(290px, 1fr));
+      gap 1.5rem;
+      margin-top 1.5rem;
+    }
+    .grid-3 {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(240px, 1fr));
+      gap 1.25rem;
+      margin-top 1.5rem;
+    }
+    .card {
+      background var(--surface);
+      border 1px solid var(--border);
+      border-radius var(--radius);
+      padding 1.6rem;
+    }
+    .card-dark {
+      background var(--ink);
+      color #fff;
+      border-radius var(--radius);
+      padding 1.8rem;
+    }
+    .card-dark h3 { color #fff; }
+    .card-dark p { color #D4D4D8; }
+    .tag-mono {
+      font-family 'JetBrains Mono', Consolas, monospace;
+      font-size 0.78rem;
+      font-weight 600;
+      color var(--accent);
+      margin-bottom 0.5rem;
+      display block;
+    }
+    .tag-sage { color var(--sage); }
+
+     INFOGRAPHIC METRICS 
+    .metric-grid {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(180px, 1fr));
+      gap 1rem;
+      margin 1.5rem 0 2rem;
+    }
+    .metric {
+      background #fff;
+      border 1px solid var(--border);
+      border-top 3px solid var(--accent);
+      border-radius 10px;
+      padding 1.25rem;
+    }
+    .metric strong {
+      display block;
+      font-family Georgia, serif;
+      font-size 1.65rem;
+      color var(--ink);
+    }
+    .metric span { font-size 0.85rem; color var(--muted); }
+
+     VIDEO & PDF 
+    .video-wrap {
+      position relative;
+      padding-bottom 56.25%;
+      height 0;
+      overflow hidden;
+      background #000;
+      border-radius var(--radius);
+      border 1px solid var(--border);
+      margin-top 1.5rem;
+    }
+    .video-wrap iframe {
+      position absolute;
+      top 0;
+      left 0;
+      width 100%;
+      height 100%;
+      border 0;
+    }
+    .pdf-frame {
+      width 100%;
+      height 560px;
+      border 1px solid var(--border);
+      border-radius var(--radius);
+      background #fff;
+      margin-top 1.25rem;
+    }
+
+     LISTS 
+    ul.clean { list-style none; margin-top 0.75rem; }
+    ul.clean li {
+      position relative;
+      padding-left 1.2rem;
+      margin-bottom 0.5rem;
+      color var(--muted);
+      font-size 0.96rem;
+    }
+    ul.clean libefore {
+      content →;
+      position absolute;
+      left 0;
+      color var(--accent);
+      font-weight 700;
+    }
+
+     BLOG 
+    article.post {
+      background #fff;
+      border 1px solid var(--border);
+      border-radius var(--radius);
+      padding 2rem;
+      margin-top 1.5rem;
+    }
+    article.post p { margin-top 0.9rem; color #3F3F46; }
+    .post-meta {
+      font-family 'JetBrains Mono', Consolas, monospace;
+      font-size 0.8rem;
+      color var(--muted);
+      margin-bottom 0.6rem;
+    }
+
+     FOOTER 
+    footer {
+      background var(--ink);
+      color #E4E4E7;
+      padding 3.5rem 0;
+    }
+    footer h2 { color #fff; }
+    .contact-grid {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(220px, 1fr));
+      gap 1.5rem;
+      margin-top 2rem;
+      padding-top 2rem;
+      border-top 1px solid #3F3F46;
+    }
+    .contact-grid a {
+      color #FB923C;
+      text-decoration none;
+      font-family 'JetBrains Mono', Consolas, monospace;
+      font-size 0.9rem;
+    }
+    .contact-grid ahover { text-decoration underline; }
+    .copyright {
+      margin-top 2.5rem;
+      font-size 0.82rem;
+      color #A1A1AA;
+      font-family 'JetBrains Mono', Consolas, monospace;
+    }
+  style
+head
+body
+
+  header
+    div class=nav
+      a href=#inicio class=brandignaciospan.spansancheza
+      nav class=nav-links
+        a href=#sobre-miAcerca dea
+        a href=#videocvVídeo CVa
+        a href=#cvCV Infográficoa
+        a href=#blogBloga
+        a href=#contactoContactoa
+      nav
+    div
+  header
+
+  main
+    !-- HERO --
+    section id=inicio class=hero
+      div class=container
+        div class=accent-bardiv
+        span class=eyebrowDoble Grado en Ingeniería de Datos e Ingeniería Telemática · UPMspan
+        h1Ignacio Sánchez Garcíah1
+        p class=lead
+          Conecto la infraestructura de red con el análisis de datos para entender cómo funcionan los sistemas por dentro y extraer valor real con criterio técnico.
+        p
+        div class=cta-row
+          a href=cv.pdf target=_blank class=btn btn-primaryVer  Descargar CV (PDF)a
+          a href=#videocv class=btn btn-secondaryVer Vídeo CVa
+          a href=httpswww.linkedin.cominignacio-sanchez-garcia target=_blank rel=noopener class=btn btn-secondaryLinkedIn ↗a
+        div
+      div
+    section
+
+    !-- SOBRE MÍ --
+    section id=sobre-mi
+      div class=container
+        span class=eyebrow01  Acerca de míspan
+        h2Donde las redes se encuentran con el datoh2
+        div class=grid-2
+          div class=card
+            span class=tag-monoPERFIL HÍBRIDOspan
+            p
+              Soy estudiante en la Universidad Politécnica de Madrid (ETSIST). Me considero una persona responsable, analítica y con facilidad para descomponer problemas técnicos complejos paso a paso. Busco mi primera oportunidad profesional para seguir aprendiendo rodeado de un equipo con experiencia.
+            p
+          div
+          div class=card-dark
+            span class=tag-monoEXPERIENCIA DOCENTE · 2025 – HOYspan
+            h3Explicar lo complejo con sencillezh3
+            p
+              Impartir clases particulares de Física y Matemáticas a alumnos de ESO y Bachillerato me ha ayudado a desarrollar empatía, paciencia y la costumbre de traducir ideas difíciles a un lenguaje claro y estructurado.
+            p
+          div
+        div
+      div
+    section
+
+    !-- VÍDEO CV --
+    section id=videocv
+      div class=container
+        span class=eyebrow02  Presentaciónspan
+        h2Vídeo CVh2
+        p class=leadUn resumen directo de quién soy, qué tecnologías manejo y qué puedo aportar desde el primer día.p
+        div class=video-wrap
+          iframe
+            src=https://youtu.be/Zz5XGRkwq74
+            title=Vídeo CV - Ignacio Sánchez García
+            allow=accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture
+            allowfullscreen
+          iframe
+        div
+      div
+    section
+
+    !-- CV INFOGRÁFICO Y DOCUMENTO --
+    section id=cv
+      div class=container
+        span class=eyebrow03  Trayectoria y Capacidadesspan
+        h2Currículum Vitaeh2
+
+        div class=metric-grid
+          div class=metric
+            strong2024–2029strong
+            spanDoble Grado en UPMspan
+          div
+          div class=metric
+            strongC1 Inglésstrong
+            spanNivel avanzadospan
+          div
+          div class=metric
+            strong2025–Hoystrong
+            spanProfesor particularspan
+          div
+          div class=metric
+            strongMadridstrong
+            spanDisponibilidad localremotospan
+          div
+        div
+
+        div class=grid-3
+          div class=card
+            span class=tag-monoINGENIERÍA DE DATOSspan
+            h3Análisis y SQLh3
+            ul class=clean
+              liModelado y consulta de bases de datos (SQL).li
+              liProcesamiento y análisis de datos en Python.li
+              liLectura crítica de información orientada a decisiones.li
+            ul
+          div
+          div class=card
+            span class=tag-mono tag-sageINGENIERÍA TELEMÁTICAspan
+            h3Redes y Sistemash3
+            ul class=clean
+              liDiseño de redes de comunicación y arquitectura IP.li
+              liConfiguración de routers, servidores y virtualización.li
+              liDiagnóstico de tráfico con Wireshark.li
+            ul
+          div
+          div class=card
+            span class=tag-monoPROGRAMACIÓNspan
+            h3Lenguajesh3
+            ul class=clean
+              liPython para análisis y automatización.li
+              liJava para desarrollo estructurado.li
+              liC  C++ para programación cercana al sistema.li
+            ul
+          div
+        div
+
+        iframe class=pdf-frame src=cv.pdf title=Currículum Vitae de Ignacio Sánchez Garcíaiframe
+        div class=cta-row
+          a href=cv.pdf download class=btn btn-primaryDescargar CV en PDFa
+        div
+      div
+    section
+
+    !-- BLOG (BONUS E5) --
+    section id=blog
+      div class=container
+        span class=eyebrow04  Blog Técnicospan
+        h2Apuntes de Ingeniería de Datos y Redesh2
+        article class=post
+          div class=post-metaDiciembre 2026 · 3 min de lectura · Datos y Telemáticadiv
+          h3Por qué entender la red mejora cualquier análisis de datosh3
+          p
+            Cuando pensamos en ingeniería de datos solemos imaginar tablas limpias, consultas SQL o modelos estadísticos. Sin embargo, antes de que un dato llegue a un dataset, ha viajado por una infraestructura real paquetes IP, latencias, servidores, colas y posibles pérdidas por el camino.
+          p
+          p
+            Contar con una base en Telemática permite hacerse preguntas que van más allá de la gráfica ¿hay valores atípicos provocados por un corte de red, ¿el cuello de botella está en el código o en el transporte, ¿cómo se estructuran los logs de un servidor o una captura de Wireshark antes de procesarlos con Python
+          p
+          p
+            Esa visión de extremo a extremo —desde el cable y el protocolo hasta la decisión final— es precisamente donde creo que un perfil híbrido puede aportar un valor diferencial real en equipos tecnológicos.
+          p
+        article
+      div
+    section
+  main
+
+  footer id=contacto
+    div class=container
+      span class=eyebrow style=color #FB923C;05  Contactospan
+      h2¿Hablamosh2
+      p class=lead style=color #D4D4D8;
+        Disponible para oportunidades de prácticas, proyectos de datos, redes o desarrollo de software.
+      p
+      div class=contact-grid
+        div
+          span class=tag-mono style=color #A1A1AA;CORREOspan
+          a href=mailtoignacio.sanchezgarcia@alumnos.upm.esignacio.sanchezgarcia@alumnos.upm.esa
+        div
+        div
+          span class=tag-mono style=color #A1A1AA;TELÉFONOspan
+          a href=tel+34600671258+34 600 67 12 58a
+        div
+        div
+          span class=tag-mono style=color #A1A1AA;REDESspan
+          a href=httpswww.linkedin.cominignacio-sanchez-garcia target=_blank rel=noopenerlinkedin.cominignacio-sanchez-garciaa
+        div
+      div
+      div class=copyright
+        © 2026 Ignacio Sánchez García · Madrid, España
+      div
+    div
+  footer
+
+body
+html
